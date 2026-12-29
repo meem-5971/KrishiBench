@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Evaluate answers{% endblock %}
+{% block breadcrumb %}Evaluate answers{% endblock %}
+{% block content %}
+<section class="page-heading evaluate-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-line"></span> QUESTION REVIEW <span class="preview-tag">DEMO ASSIGNMENT</span></div>
+    <h1>Evaluate the answers</h1>
+    <p class="subtitle">Read the question and context, then score every answer before completing.</p>
+  </div>
+  <div class="question-progress"><span class="progress-label">YOUR PROGRESS</span><strong id="score-progress">0 <small>/ 4 scored</small></strong><div class="mini-progress"><span id="progress-fill"></span></div></div>
+</section>
+
+<div class="evaluation-layout">
+  <div class="evaluation-main">
+    <section class="question-card">
+      <div class="card-label-row"><span class="card-label"><span class="label-icon">?</span> QUESTION</span><span class="language-pill">বাংলা</span></div>
+      <p class="question-text" lang="bn">{{ question.text }}</p>
+      <div class="context-box">
+        <div class="context-label"><span class="context-icon">▣</span> VIDEO CONTEXT</div>
+        <h3 lang="bn">{{ question.video_title }}</h3>
+        <p lang="bn">{{ question.context }}</p>
+        <div class="context-source"><span class="source-dot"></span> YouTube comment · Context only, no video playback</div>
+      </div>
+    </section>
+
+    <div class="answers-title-row">
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> BLIND REVIEW</div><h2>Model answers <span class="answer-count">4</span></h2></div>
+      <span class="blind-note"><span>◉</span> Model identities hidden</span>
+    </div>
+    <div class="answers-list">
+      {% for answer in answers %}
+      <details class="answer-card" data-answer="{{ loop.index0 }}">
+        <summary>
+          <span class="answer-letter">{{ ["A", "B", "C", "D"][loop.index0] }}</span>
+          <span class="answer-summary-text"><strong>{{ answer.label }}</strong><small>Click to read and score this answer</small></span>
+          <span class="answer-status">NOT SCORED</span>
+          <span class="summary-chevron">⌄</span>
+        </summary>
+        <div class="answer-body">
+          <div class="answer-copy" lang="bn">{{ answer.text }}</div>
+          <div class="rating-area">
+            <div class="rating-prompt"><strong>Your rating</strong><span>Overall quality: correctness, relevance & clarity</span></div>
+            <div class="rating-buttons" role="group" aria-label="Score {{ answer.label }} from 1 to 5">
+              {% for score in range(1, 6) %}
+              <button class="rating-button" type="button" data-score="{{ score }}" aria-pressed="false">{{ score }}</button>
+              {% endfor %}
+            </div>
+            <div class="rating-scale"><span>Needs improvement</span><span>Excellent</span></div>
+          </div>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+
+    <div class="evaluation-actions">
+      <button class="button button-outline" id="invalid-button" type="button">⊘ &nbsp; Not a valid question</button>
+      <button class="button button-primary" id="complete-button" type="button" disabled>Complete evaluation <span>→</span></button>
+    </div>
+    <p class="action-hint" id="action-hint">Score all 4 answers to complete this evaluation.</p>
+  </div>
+
+  <aside class="evaluation-aside">
+    <section class="panel rubric-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> QUICK GUIDE</div>
+      <h3>How to score</h3>
+      <p>Rate the answer as a whole. Consider whether it is correct, relevant to the question and context, and clear.</p>
+      <div class="rubric-row"><span class="rubric-score">1</span><span>Incorrect or not useful</span></div>
+      <div class="rubric-row"><span class="rubric-score">2</span><span>Mostly misses the question</span></div>
+      <div class="rubric-row"><span class="rubric-score">3</span><span>Partly helpful; notable gaps</span></div>
+      <div class="rubric-row"><span class="rubric-score">4</span><span>Helpful with minor issues</span></div>
+      <div class="rubric-row"><span class="rubric-score">5</span><span>Accurate, relevant and clear</span></div>
+    </section>
+    <section class="panel assignment-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> ASSIGNMENT</div>
+      <div class="assignment-item"><span>Question ID</span><strong>DEMO-001</strong></div>
+      <div class="assignment-item"><span>Review type</span><strong><span class="overlap-dot"></span> Agreement check</strong></div>
+      <div class="assignment-item"><span>Judges assigned</span><strong>3 reviewers</strong></div>
+      <div class="assignment-foot">Your scores are kept separate from other reviewers.</div>
+    </section>
+    <div class="demo-disclaimer"><span>ⓘ</span><p><strong>Preview only</strong><br>Placeholder answers and scores are not saved.</p></div>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block breadcrumb %}My profile{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACCOUNT</div>
+    <h1>My profile</h1>
+    <p class="subtitle">Your evaluator details and completed question history.</p>
+  </div>
+</section>
+<div class="profile-layout">
+  <section class="panel profile-card">
+    <div class="profile-avatar">J</div>
+    <div class="profile-title"><h2>Judge preview</h2><span class="profile-status"><i></i> PREVIEW ACCOUNT</span></div>
+    <div class="profile-divider"></div>
+    <form id="nickname-form">
+      <label for="nickname">Public nickname</label>
+      <div class="nickname-input-row"><input id="nickname" name="nickname" value="Judge preview" maxlength="32"><button class="button button-outline" type="submit">Update nickname</button></div>
+      <small>Your nickname and completed evaluation count are public.</small>
+    </form>
+    <div class="profile-field-grid">
+      <div class="profile-field"><span>University</span><strong>Not linked in preview</strong><small>Only you and admins can see this</small></div>
+      <div class="profile-field"><span>Student ID</span><strong>Not linked in preview</strong><small>Only you and admins can see this</small></div>
+    </div>
+    <div class="privacy-note profile-privacy"><span>◈</span> University and student ID are read-only for evaluators.</div>
+  </section>
+  <section class="panel history-panel">
+    <div class="panel-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR ACTIVITY</div><h2>Evaluated questions</h2></div><span class="history-count">0 completed</span></div>
+    <div class="empty-state history-empty"><span class="empty-icon">▤</span><strong>No completed questions</strong><span>Your completed evaluations will appear here.</span></div>
+  </section>
+</div>
+{% endblock %}

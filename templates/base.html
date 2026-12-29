@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}KrishiBench{% endblock %} · KrishiBench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="prototype-banner">
+    <span class="prototype-dot"></span>
+    UI PREVIEW <span class="banner-divider">/</span> Demo only — evaluations are not saved and model answers are placeholders
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">K<span>.</span></span>
+        <span class="brand-text">Krishi<span>Bench</span></span>
+      </a>
+      <div class="sidebar-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}">
+          <span class="nav-icon">⌂</span> Overview
+        </a>
+        <a class="nav-link {% if request.endpoint == 'evaluate' %}active{% endif %}" href="{{ url_for('evaluate') }}">
+          <span class="nav-icon">◎</span> Evaluate answers
+        </a>
+        <a class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}">
+          <span class="nav-icon">◉</span> My profile
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-help-icon">?</div>
+        <div><strong>Research preview</strong><span>Bangla answer evaluation</span></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div>
+        <a class="user-chip" href="{{ url_for('profile') }}">
+          <span class="avatar">J</span>
+          <span class="user-name">Judge preview</span>
+          <span class="chevron">⌄</span>
+        </a>
+      </header>
+      <div class="page-content">
+        {% block content %}{% endblock %}
+      </div>
+      <footer class="footer">KrishiBench <span>·</span> Research UI preview</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
